@@ -2,6 +2,7 @@ import { checkInbox, getAccessToken, parseHtmlFromEmail } from 'gmail-getter';
 import type { Email } from 'gmail-getter';
 import { requireEnv } from '@config/env';
 import { extractCode, htmlToText } from '@utils/extractCode';
+import { NoEmailError } from './EmailCodeProvider';
 import type { CodeRequest, EmailCodeProvider } from './EmailCodeProvider';
 
 /** Allowed difference between this machine's clock and Gmail's. */
@@ -21,6 +22,7 @@ export class GmailCodeProvider implements EmailCodeProvider {
     query,
     receivedAfter,
     pattern,
+    mustMatch = [],
     timeoutMs = 90_000,
   }: CodeRequest): Promise<string> {
     const token = await this.token();
@@ -35,10 +37,15 @@ export class GmailCodeProvider implements EmailCodeProvider {
     })) as Email | null;
 
     if (!email) {
-      throw new Error(`No email matching "${query}" arrived within ${timeoutMs / 1000}s.`);
+      throw new NoEmailError(`No email matching "${query}" arrived within ${timeoutMs / 1000}s.`);
     }
 
-    const code = extractCode([email.snippet, this.bodyText(email)], pattern);
+    const body = this.bodyText(email);
+    const missing = mustMatch.filter((expected) => !expected.test(body));
+    if (missing.length > 0) {
+      throw new Error(`The email matching "${query}" does not mention ${missing.join(' or ')}.`);
+    }
+    const code = extractCode([email.snippet, body], pattern);
     if (!code) {
       throw new Error(`Found an email matching "${query}" but no code in it.`);
     }

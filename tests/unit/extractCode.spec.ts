@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { ESPH_BANK_CODE_PATTERN } from '@platforms/esph/config';
 import { extractCode, htmlToText } from '@utils/extractCode';
 
 test.describe('extractCode', () => {
@@ -16,6 +17,13 @@ test.describe('extractCode', () => {
 
   test('returns null when there is no code', () => {
     expect(extractCode(['No code here'])).toBeNull();
+  });
+
+  test('reads the bank code even when the accents arrive garbled', () => {
+    for (const label of ['Código de Confirmación', 'CC3digo de ConfirmaciC3n']) {
+      const text = `terminada en 1234 , ingrese el código de confirmación Comercio: ESPH S.A Monto: CRC 39,800.00 ${label}: 654321 Por seguridad`;
+      expect(extractCode([text], ESPH_BANK_CODE_PATTERN)).toBe('654321');
+    }
   });
 
   test('strips html before matching', () => {

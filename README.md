@@ -2,11 +2,11 @@
 
 Playwright + TypeScript automation that pays monthly bills on several payment platforms, each with the payment method chosen for that bill.
 
-| Platform                     | Login                                       | Payment                         | Docs                                                     |
-| ---------------------------- | ------------------------------------------- | ------------------------------- | -------------------------------------------------------- |
-| ESPH (esph-sa.com)           | Email code via Gmail (selectors unverified) | Not built yet                   | [docs/platforms/esph.md](docs/platforms/esph.md)         |
-| Castillo (pagoscastillo.com) | Username and password                       | Credit card, dry-run by default | [docs/platforms/castillo.md](docs/platforms/castillo.md) |
-| Claro (cr.mipagoclaro.com)   | Phone number lookup (selectors unverified)  | Credit card, ₡60,000 limit      | [docs/platforms/claro.md](docs/platforms/claro.md)       |
+| Platform                     | Login                                      | Payment                         | Docs                                                     |
+| ---------------------------- | ------------------------------------------ | ------------------------------- | -------------------------------------------------------- |
+| ESPH (esph-sa.com)           | Password and email code via Gmail          | Credit card, dry-run by default | [docs/platforms/esph.md](docs/platforms/esph.md)         |
+| Castillo (pagoscastillo.com) | Username and password                      | Credit card, dry-run by default | [docs/platforms/castillo.md](docs/platforms/castillo.md) |
+| Claro (cr.mipagoclaro.com)   | Phone number lookup (selectors unverified) | Credit card, ₡60,000 limit      | [docs/platforms/claro.md](docs/platforms/claro.md)       |
 
 ## Quick start
 
@@ -16,7 +16,7 @@ cp .env.example .env    # then fill in real values
 npm run check           # typecheck, lint, format, spelling
 npm run test:unit       # offline tests
 npm run test:mock       # platform flows against offline stand-in pages
-npm run esph:headed     # ESPH login with a visible browser
+npm run esph:headed     # ESPH login + payment form (dry run) with a visible browser
 npm run castillo:headed # Castillo login + payment form (dry run) with a visible browser
 npm run claro:headed    # Claro bill lookup + payment form (dry run) with a visible browser
 ```

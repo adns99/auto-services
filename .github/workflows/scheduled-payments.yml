@@ -26,6 +26,9 @@ jobs:
           GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           ESPH_EMAIL: ${{ secrets.ESPH_EMAIL }}
+          ESPH_PASSWORD: ${{ secrets.ESPH_PASSWORD }}
+          ESPH_USER_ID: ${{ secrets.ESPH_USER_ID }}
+          CARD_PHONE_NUMBER: ${{ secrets.CARD_PHONE_NUMBER }}
           ESPH_CARD: MAIN
           CARD_MAIN_HOLDER: ${{ secrets.CARD_MAIN_HOLDER }}
           CARD_MAIN_NUMBER: ${{ secrets.CARD_MAIN_NUMBER }}

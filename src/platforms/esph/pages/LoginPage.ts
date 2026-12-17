@@ -4,42 +4,34 @@ import { BasePage } from '@core/BasePage';
 import { ESPH_LOGIN_PATH } from '../config';
 
 /**
- * ESPH login: enter email, click "Obtener código", then enter the emailed code.
+ * ESPH login (Drupal): email and password, "Obtener código", then the emailed code.
  *
- * Selectors are written from the flow description and have not been checked
- * against the live page yet (see docs/platforms/esph.md). Each one prefers the
- * accessible name and falls back to common Drupal attributes.
+ * The code field and its button get a new random id suffix on every AJAX reply, so they
+ * are located by name and class. `#edit-submit` is also the id of the site search button.
  */
 export class LoginPage extends BasePage {
   protected readonly path = ESPH_LOGIN_PATH;
 
-  readonly emailInput: Locator = this.page
-    .getByRole('textbox', { name: /correo|e-?mail/i })
-    .or(this.page.locator('input[type="email"], input[name="mail"], input[name="name"]'))
-    .first();
-
-  readonly getCodeButton: Locator = this.page.getByRole('button', { name: /obtener c[oó]digo/i });
-
-  readonly codeInput: Locator = this.page
-    .getByRole('textbox', { name: /c[oó]digo/i })
-    .or(
-      this.page.locator(
-        'input[name*="code" i], input[name*="codigo" i], input[autocomplete="one-time-code"]',
-      ),
-    )
-    .first();
-
+  readonly emailInput: Locator = this.page.locator('#edit-name');
+  readonly passwordInput: Locator = this.page.locator('#edit-pass');
+  readonly getCodeButton: Locator = this.page.locator('input.totp-gc-btn');
+  readonly codeSentMessage: Locator = this.page.getByText(
+    /se ha enviado un correo electr[oó]nico con el c[oó]digo/i,
+  );
+  readonly codeInput: Locator = this.page.locator('input[name="totp_code"]');
   readonly submitButton: Locator = this.page.getByRole('button', {
-    name: /ingresar|iniciar sesi[oó]n|entrar|verificar|log ?in/i,
+    name: 'Iniciar sesión',
+    exact: true,
   });
 
   protected readyIndicator(): Locator {
     return this.emailInput;
   }
 
-  async enterEmail(email: string): Promise<void> {
-    await this.emailInput.fill(email);
-    // The button is disabled until a valid email is filled in.
+  async enterCredentials(email: string, password: string): Promise<void> {
+    // "Obtener código" is enabled by keyup events, which fill() does not send.
+    await this.emailInput.pressSequentially(email);
+    await this.passwordInput.pressSequentially(password);
     await expect(this.getCodeButton).toBeEnabled();
   }
 
@@ -47,7 +39,7 @@ export class LoginPage extends BasePage {
   async requestCode(): Promise<Date> {
     const requestedAt = new Date();
     await this.getCodeButton.click();
-    await this.codeInput.waitFor({ state: 'visible' });
+    await this.codeSentMessage.waitFor({ timeout: 30_000 });
     return requestedAt;
   }
 
