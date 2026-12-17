@@ -4,6 +4,12 @@ import { CASTILLO_BASE_URL } from './src/platforms/castillo/config';
 import { CLARO_BASE_URL } from './src/platforms/claro/config';
 import { ESPH_BASE_URL } from './src/platforms/esph/config';
 
+// Signing in to Google again needs a person: by default, a run started from a terminal.
+// Decided here because test workers have no terminal of their own; they inherit it.
+// isTTY is undefined when piped, which envFlag reads as false.
+const fromTerminal = process.stdout.isTTY && !process.env.CI;
+process.env.GMAIL_AUTO_RENEW = String(envFlag('GMAIL_AUTO_RENEW', fromTerminal));
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: false,

@@ -40,6 +40,8 @@ Tests and the future scheduler only talk to `PaymentPlatform`, so a new platform
 
 ## Email codes
 
+The `codes` test fixture calls `ensureGmailToken` (`src/services/email/gmailToken.ts`) first, so an expired token is renewed, or the run stopped, before any site is opened.
+
 Platforms that log in with an emailed code depend on the `EmailCodeProvider` interface, not on Gmail. `GmailCodeProvider` implements it with [gmail-getter](https://www.npmjs.com/package/gmail-getter): it searches with the platform's Gmail query plus `after:<time the code was requested>`, so an old code is never reused, then pulls the code out of the snippet or HTML body.
 
 ## Safety
