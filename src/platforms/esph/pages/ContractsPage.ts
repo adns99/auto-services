@@ -9,6 +9,8 @@ export class ContractsPage extends BasePage {
 
   readonly byIdRadio: Locator = this.page.locator('#radTipoBusquedaIdentificacion');
   private readonly byContractRadio: Locator = this.page.locator('#radTipoBusquedaContrato');
+  /** Empty until the page has fetched the ID types. */
+  private readonly idTypes: Locator = this.page.locator('#cboTipoID option');
   readonly idInput: Locator = this.page.locator('#txtIdentificacion');
   readonly addButton: Locator = this.page.locator('#botBuscarIdentificacion');
   readonly contractCheckboxes: Locator = this.page.locator(
@@ -22,6 +24,7 @@ export class ContractsPage extends BasePage {
   }
 
   async addContractsOf(cedula: string): Promise<void> {
+    await this.waitForIdTypes();
     await this.chooseSearchById();
     await this.idInput.fill(cedula);
     await this.addButton.click();
@@ -32,6 +35,16 @@ export class ContractsPage extends BasePage {
     await this.selectAllButton.click();
     await expect(this.consultButton).toBeEnabled();
     await this.consultButton.click();
+  }
+
+  /**
+   * "Agregar" does nothing but throw until the ID types have arrived, and their arrival
+   * clears the form, so nothing is touched before then. The request can take seconds.
+   */
+  private async waitForIdTypes(): Promise<void> {
+    await expect(this.idTypes, 'ESPH should load the identification types').not.toHaveCount(0, {
+      timeout: 60_000,
+    });
   }
 
   /** The page's own scripts reset the search type while loading, hiding the id field again. */
