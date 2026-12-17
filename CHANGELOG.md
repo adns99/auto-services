@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Castillo: recognize the live confirmation "Su pago ha sido procesado con éxito". The payment went through, but the run timed out waiting for a success message and reported a failure. The mock site now uses the live wording.
 - Claro (cr.mipagoclaro.com): new platform for the mobile and internet bill. Looks the bill up by phone number, reads the total ("Total - ₡ 34,424.00"), fills the card form (number, MM/YY, CVV, email) presses "Pagar" and then "Continuar", and checks the receipt ("¡Gracias por tu pago!" and "APROBADA", keeping the authorization number and amount paid), reporting Claro's error message when the payment fails. Dry run unless `ALLOW_REAL_PAYMENTS=true`. Totals above `CLARO_MAX_TOTAL` (default 60000) stop with the new `needs-approval` status until that exact total is approved with `CLARO_APPROVED_TOTAL`. New variables `PHONE_NUMBER`, `CLARO_EMAIL`, `CLARO_PAYMENT_METHOD`, `CLARO_CARD`, `CLARO_MAX_TOTAL`, `CLARO_APPROVED_TOTAL`; scripts `claro` and `claro:headed`; manual workflow job; mock site tests. Selectors unverified against the live site.
 - Docs: payment result statuses and spending limits in `docs/ARCHITECTURE.md`; Claro workflow secrets in `docs/SCHEDULING.md`.
 - Utils: `parseAmount`/`parseTotal` (English and Spanish separators), `checkSpendingLimit`, and `typeInto` for masked inputs.

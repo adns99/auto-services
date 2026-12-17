@@ -89,7 +89,7 @@ const HTML = String.raw`<!doctype html>
     widget.onclick = () => { list.parentElement.style.display = ''; list.setAttribute('aria-hidden', 'false'); };
   }
   for (const button of document.querySelectorAll('#payButton')) {
-    button.onclick = () => { window.payClicks++; $('result').textContent = 'Pago realizado con éxito'; $('result').hidden = false; };
+    button.onclick = () => { window.payClicks++; $('result').textContent = 'Su pago ha sido procesado con éxito. Le hemos enviado su recibo a socio@example.com'; $('result').hidden = false; };
   }
 </script>
 </body></html>`;
