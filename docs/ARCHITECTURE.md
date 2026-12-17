@@ -5,7 +5,7 @@ src/
   config/         env.ts (reads .env), cards.ts (cards by alias)
   core/           types.ts (PaymentPlatform contract), BasePage.ts, BasePlatform.ts
   services/email/ EmailCodeProvider interface + GmailCodeProvider
-  utils/          small helpers (extractCode, parseAmount, spendingLimit, typeInto)
+  utils/          small helpers (costaRica, extractCode, parseAmount, spendingLimit, typeInto)
   platforms/
     index.ts      registry of platforms by id
     esph/
@@ -14,6 +14,7 @@ src/
       pages/      one page object per screen (LoginPage, ...)
     castillo/     same layout: config.ts, CastilloPlatform.ts, pages/
     claro/        same layout: config.ts, ClaroPlatform.ts, pages/
+scripts/          gmail-token.mjs (npm run gmail:token)
 tests/
   fixtures.ts     Playwright fixtures that build providers and platforms
   unit/           offline tests

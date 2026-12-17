@@ -3,6 +3,7 @@
 ## Unreleased
 
 - ESPH: the full payment flow, checked live up to the bank's code page. Logs in with password and emailed code, accepts the terms, finds the contracts by cédula, selects every pending invoice fills the PlaceToPay card form key by key (pasted numbers are rejected), declines Click to Pay, and completes the bank's verification with the code it emails, only for ESPH and the exact amount. Stops if PlaceToPay's amount differs from the invoice total, and reads ESPH's result page (authorization number or rejection). Dry run unless `ALLOW_REAL_PAYMENTS=true`. New variables `ESPH_PASSWORD`, `ESPH_USER_ID`, `CARD_PHONE_NUMBER`, `ESPH_BANK_CODE_EMAIL_QUERY`; `ESPH_CODE_EMAIL_QUERY` now defaults to the code email's exact sender and subject. Mock site tests added; `tests/esph/login.spec.ts` is now `payment.spec.ts`.
+- `npm run gmail:token` works from `.env` alone; `credentials.json` is no longer needed.
 - Docs: Gmail setup covers the AI agent option, the URLs Google requires to publish, and renewing an expired token.
 - Utils: `formatCedula`, `localPhone` and `typeLikeHuman`. `EmailCodeProvider` can require text in the email (`mustMatch`).
 - Castillo: recognize the live confirmation "Su pago ha sido procesado con éxito". The payment went through, but the run timed out waiting for a success message and reported a failure. The mock site now uses the live wording.
