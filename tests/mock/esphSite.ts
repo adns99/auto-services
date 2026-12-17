@@ -58,7 +58,7 @@ const TERMS = page(`
 const CONTRACTS = page(`
 <input type="radio" name="TipoBusqueda" id="radTipoBusquedaContrato" checked />
 <input type="radio" name="TipoBusqueda" id="radTipoBusquedaIdentificacion" />
-<div id="byId" hidden><input id="txtIdentificacion" /><button id="botBuscarIdentificacion">Agregar</button></div>
+<div id="byId" hidden><select id="cboTipoID"></select><input id="txtIdentificacion" /><button id="botBuscarIdentificacion">Agregar</button></div>
 <table id="ListaContratosConsultar"><tbody></tbody></table>
 <button id="lnkSelectTodos">Seleccionar todo</button><button id="botConsultar" disabled>Consultar</button>
 <script>
@@ -66,9 +66,17 @@ const CONTRACTS = page(`
   const byId = $('byId');
   $('radTipoBusquedaIdentificacion').onchange = () => { byId.hidden = false; };
   $('radTipoBusquedaContrato').onchange = () => { byId.hidden = true; };
-  // The live page resets the panel while its scripts load, leaving the radio checked.
-  setTimeout(() => { byId.hidden = true; }, 300);
+  // The live page asks for the ID types after loading, which can take seconds. Until they
+  // arrive "Agregar" throws, and their arrival clears the field and hides the panel.
+  let types;
+  setTimeout(() => {
+    types = ['CÉDULA DE IDENTIDAD'];
+    $('cboTipoID').add(new Option(types[0]));
+    $('txtIdentificacion').value = '';
+    byId.hidden = true;
+  }, 2500);
   $('botBuscarIdentificacion').onclick = () => {
+    if (!types[0]) return;
     if ($('txtIdentificacion').value !== '1-2345-6789') return;
     $('ListaContratosConsultar').tBodies[0].innerHTML = ['100001', '100002'].map((n) =>
       '<tr><td><input type="checkbox" class="chkConsultar" /></td><td>' + n + '</td></tr>').join('');
