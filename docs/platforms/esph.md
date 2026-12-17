@@ -9,6 +9,8 @@ Water and electricity, paid together through PlaceToPay.
 
 ## Flow
 
+Before the first step, the Gmail token is checked and renewed if it expired ([Gmail setup](../GMAIL_SETUP.md#expired-tokens)).
+
 1. **Login** (`LoginPage`): type the email and password key by key (the site only enables **Obtener código** on key events) and press **Obtener código**.
 2. Wait for "Se ha enviado un correo electrónico con el código de autenticación", read the 6-digit code from Gmail (`ESPH_CODE_EMAIL_QUERY`), enter it and press **Iniciar sesión**.
 3. **Terms** (`TermsPage`): tick `#chkTerminos` and press **Continuar**.

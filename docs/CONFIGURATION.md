@@ -9,6 +9,7 @@ All settings live in `.env` (gitignored). Copy `.env.example` and fill it in.
 | `GMAIL_CLIENT_ID`            | for email-code logins | OAuth client id ([Gmail setup](GMAIL_SETUP.md))                                                    |
 | `GMAIL_CLIENT_SECRET`        | for email-code logins | OAuth client secret                                                                                |
 | `GMAIL_REFRESH_TOKEN`        | for email-code logins | From `npm run gmail:token`                                                                         |
+| `GMAIL_AUTO_RENEW`           | no                    | Sign in again when the token expired. Default: only for runs from a terminal, never in CI          |
 | `CARD_<ALIAS>_HOLDER`        | per card              | Name on the card                                                                                   |
 | `CARD_<ALIAS>_NUMBER`        | per card              | Card number, spaces allowed                                                                        |
 | `CARD_<ALIAS>_EXPIRY_MONTH`  | per card              | `1`-`12`                                                                                           |
