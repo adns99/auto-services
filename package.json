@@ -20,7 +20,7 @@
     "format:check": "prettier --check .",
     "spell": "cspell --no-progress --gitignore .",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run spell",
-    "gmail:token": "get-refresh-token"
+    "gmail:token": "node scripts/gmail-token.mjs"
   },
   "author": "",
   "license": "UNLICENSED",

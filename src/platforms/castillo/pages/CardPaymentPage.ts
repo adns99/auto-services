@@ -4,8 +4,9 @@ import { BasePage } from '@core/BasePage';
 import type { CreditCard } from '@core/types';
 import { monthOptionPattern, yearOptionPattern } from '@utils/expiryOptions';
 
+// Live site (/InvoicingAndPayments/PaymentDone): "Su pago ha sido procesado con éxito. Le hemos enviado su recibo a ..."
 const SUCCESS_TEXT =
-  /pago (?:realizado|exitoso|aplicado|procesado)|transacci[oó]n (?:exitosa|aprobada)|aprobad[oa]|comprobante/i;
+  /(?:procesad[oa]|realizad[oa]|aplicad[oa]) con éxito|pago (?:realizado|exitoso|aplicado|procesado)|transacci[oó]n (?:exitosa|aprobada)|aprobad[oa]|comprobante/i;
 const FAILURE_TEXT = /rechazad[oa]|denegad[oa]|declinad[oa]|no (?:se pudo|fue posible)|error/i;
 
 export type PaymentOutcome = { ok: true; message: string } | { ok: false; message: string };

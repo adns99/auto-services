@@ -55,7 +55,11 @@ test.describe('Castillo flow against a mock site', () => {
     await castillo.login();
     const result = await castillo.pay(method);
 
-    expect(result).toMatchObject({ status: 'paid', message: 'Pago realizado con éxito' });
+    expect(result).toMatchObject({
+      status: 'paid',
+      message:
+        'Su pago ha sido procesado con éxito. Le hemos enviado su recibo a socio@example.com',
+    });
   });
 
   test('returns nothing-due when there are no pending charges', async ({ page }) => {

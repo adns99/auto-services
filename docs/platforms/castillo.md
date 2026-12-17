@@ -19,7 +19,7 @@ Castillo Country Club monthly maintenance fee.
    - **Fecha de Expiración** month and year are hidden `<select id="expirationMonth|expirationYear">`s behind Kendo DropDownLists. The page object clicks the widget (`[aria-owns="<id>_listbox"]`) and picks the item in the popup `#<id>_listbox`, retrying when Kendo closes a popup that opens while the previous one is still animating.
 7. Check the terms checkbox (`policyCheck`).
 8. **Dry run**: unless `ALLOW_REAL_PAYMENTS=true`, stop here and return `dry-run` without pressing **Pagar**.
-9. Press **Pagar** (the visible `#payButton`; the page has a second one for the phone layout) and wait up to 90 seconds for a success message (`pago realizado`, `transacción aprobada`, `comprobante`, ...) or a failure message (`rechazada`, `denegada`, `error`, ...). Returns `paid` or `failed`.
+9. Press **Pagar** (the visible `#payButton`; the page has a second one for the phone layout) and wait up to 90 seconds for a success message (the live site shows "Su pago ha sido procesado con éxito" on `/InvoicingAndPayments/PaymentDone`; also `pago realizado`, `transacción aprobada`, `comprobante`, ...) or a failure message (`rechazada`, `denegada`, `error`, ...). Returns `paid` or `failed`.
 
 The expiry dropdowns accept options shown as `7`, `07`, `Julio`, `Jul` or `07 - Julio` for the month and `2030` or `30` for the year (`src/utils/expiryOptions.ts`).
 

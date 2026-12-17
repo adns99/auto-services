@@ -26,3 +26,16 @@ export async function typeInto(input: Locator, value: string): Promise<void> {
     .poll(holds, { message: 'the field should hold the typed value', timeout: 5_000 })
     .toBe(true);
 }
+
+/**
+ * Types like a person: clicks the field, empties it with the keyboard and presses one key
+ * at a time, then tabs out. For widgets that ignore or reject values set by `fill()`.
+ */
+export async function typeLikeHuman(input: Locator, value: string, delay = 120): Promise<void> {
+  await input.click();
+  await input.press('ControlOrMeta+a');
+  await input.press('Backspace');
+  await expect(input).toHaveValue('');
+  await input.pressSequentially(value, { delay });
+  await input.press('Tab');
+}
